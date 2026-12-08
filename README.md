@@ -320,3 +320,8 @@ registries separately using Terraform's CLI configuration and environment.
 
 Run `node --test` from this directory. The integration test uses Terraform on
 `PATH` and a temporary local state; it skips if Terraform is unavailable.
+
+To publish a release, run the **Release** workflow from the Actions tab,
+select `main`, and enter a version such as `v1.2.3` or `v1.2.3-rc.1`.
+After tests pass, the workflow tags the tested commit and creates a GitHub
+release. Pushing a tag does not trigger a release.
