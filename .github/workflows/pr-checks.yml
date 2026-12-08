@@ -2,6 +2,8 @@ name: PR checks
 
 on:
   pull_request:
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -9,4 +11,3 @@ permissions:
 jobs:
   checks:
     uses: ./.github/workflows/test.yml
-  
