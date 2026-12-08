@@ -15,4 +15,9 @@ jobs:
         with:
           node-version: "24"
       - uses: ./.github/workflows/test.yml
+      - name: Verify latest Terraform installation
+        uses: ./
+        with:
+          operation: version
+          pr-comment: "false"
   
