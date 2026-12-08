@@ -1,0 +1,24 @@
+name: Terraform raw command example
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  terraform:
+    runs-on: ubuntu-latest
+    environment: terraform-operations
+    steps:
+      - uses: actions/checkout@v4
+      # Configure backend and provider credentials here.
+      # Raw mode does not initialize automatically.
+      - uses: OWNER/REPOSITORY/terraform-operation@v1
+        with:
+          operation: init
+          working-directory: infrastructure
+      - name: List resources in state
+        uses: OWNER/REPOSITORY/terraform-operation@v1
+        with:
+          operation: terraform
+          working-directory: infrastructure
+          allow-raw: "true"
+          args: '["state", "list"]'

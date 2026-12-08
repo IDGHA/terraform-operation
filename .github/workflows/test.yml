@@ -1,0 +1,33 @@
+name: Test
+
+on:
+  push:
+    branches:
+      - "**"
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "24"
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
+        with:
+          terraform_version: 1.10.5
+          terraform_wrapper: false
+      - name: Verify Terraform is available
+        run: terraform version
+      - name: Run unit and Terraform integration tests
+        run: node --test
+      - name: Verify latest Terraform installation
+        uses: ./
+        with:
+          operation: version
+          pr-comment: "false"
+

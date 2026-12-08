@@ -1,0 +1,21 @@
+name: Terraform drift example
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    environment: terraform-operations
+    steps:
+      - uses: actions/checkout@v4
+      # Configure backend and provider credentials here.
+      - id: drift
+        uses: OWNER/REPOSITORY/terraform-operation@v1
+        with:
+          operation: drift
+          working-directory: infrastructure
+          summary: "true"
+          pr-comment: "false"
+      - if: steps.drift.outputs.drift-detected == 'true'
+        run: echo "Terraform detected drift."

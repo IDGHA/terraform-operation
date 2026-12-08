@@ -1,0 +1,78 @@
+name: Terraform operations
+description: Run Terraform and TFLint operations with optional tool installation and drift detection.
+author: DevSecOps
+inputs:
+  operation:
+    description: "Operation: init, validate, fmt, lint, plan, plan-destroy, drift, apply, destroy, output, show, version, or terraform."
+    required: true
+  working-directory:
+    description: Directory containing the Terraform configuration.
+    default: .
+  terraform-version:
+    description: Terraform release version to install, or latest for the latest stable release.
+    default: latest
+  tflint-version:
+    description: TFLint release version to install, or latest for the latest stable release.
+    default: latest
+  install-terraform:
+    description: Install Terraform; set false to use the executable on PATH.
+    default: "true"
+  install-tflint:
+    description: Install TFLint for lint operations; set false to use the executable on PATH.
+    default: "true"
+  terraform-download-url:
+    description: HTTPS URL to a Terraform ZIP archive. Requires terraform-sha256.
+    default: ""
+  terraform-sha256:
+    description: Expected SHA-256 of the Terraform ZIP archive.
+    default: ""
+  tflint-download-url:
+    description: HTTPS URL to a TFLint ZIP archive. Requires tflint-sha256.
+    default: ""
+  tflint-sha256:
+    description: Expected SHA-256 of the TFLint ZIP archive.
+    default: ""
+  ca-certificate:
+    description: Path to a PEM CA bundle for downloads and child processes.
+    default: ""
+  auto-init:
+    description: Initialize before operations that require an initialized working directory.
+    default: "true"
+  backend:
+    description: Enable backend initialization; false adds -backend=false to init.
+    default: "true"
+  init-args:
+    description: JSON array of additional Terraform init arguments.
+    default: "[]"
+  args:
+    description: JSON array of additional arguments for the selected operation.
+    default: "[]"
+  auto-approve:
+    description: Explicitly authorize non-interactive apply or destroy.
+    default: "false"
+  allow-raw:
+    description: Explicitly allow a raw Terraform command with no operation-specific safeguards.
+    default: "false"
+  summary:
+    description: Summarize resource changes for plan, plan-destroy, drift, apply, and destroy.
+    default: "false"
+  pr-comment:
+    description: Create or update a pull request comment with the resource change summary.
+    default: "true"
+  github-token:
+    description: Token with pull-requests write permission; defaults to the workflow's GitHub token.
+    default: ${{ github.token }}
+  comment-author:
+    description: Login of the account that creates PR comments; change when using a different token identity.
+    default: github-actions[bot]
+outputs:
+  drift-detected:
+    description: "'true' or 'false' for a successful drift operation; empty otherwise."
+  exit-code:
+    description: Exit code of the selected operation, including 2 for detected drift.
+runs:
+  using: node24
+  main: index.js
+branding:
+  icon: cloud
+  color: purple

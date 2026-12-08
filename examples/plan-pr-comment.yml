@@ -1,0 +1,23 @@
+name: Terraform plan PR comment example
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  plan:
+    # Fork PR tokens are normally read-only; do not run untrusted fork code
+    # with privileged credentials or use pull_request_target to bypass this.
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    environment: terraform-operations
+    steps:
+      - uses: actions/checkout@v4
+      # Configure backend and provider credentials here.
+      - uses: OWNER/REPOSITORY/terraform-operation@v1
+        with:
+          operation: plan
+          working-directory: infrastructure
+          summary: "true"
+          pr-comment: "true"

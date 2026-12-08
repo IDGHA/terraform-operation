@@ -1,0 +1,15 @@
+name: Terraform format check example
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fmt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: OWNER/REPOSITORY/terraform-operation@v1
+        with:
+          operation: fmt
+          working-directory: infrastructure
+          args: '["-check", "-recursive"]'

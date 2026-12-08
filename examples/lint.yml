@@ -1,0 +1,14 @@
+name: TFLint example
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: OWNER/REPOSITORY/terraform-operation@v1
+        with:
+          operation: lint
+          working-directory: infrastructure

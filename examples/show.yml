@@ -1,0 +1,16 @@
+name: Terraform show example
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  show:
+    runs-on: ubuntu-latest
+    environment: terraform-operations
+    steps:
+      - uses: actions/checkout@v4
+      # Configure backend and provider credentials here.
+      - uses: OWNER/REPOSITORY/terraform-operation@v1
+        with:
+          operation: show
+          working-directory: infrastructure

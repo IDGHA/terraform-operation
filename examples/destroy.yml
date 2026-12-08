@@ -1,0 +1,29 @@
+name: Terraform destroy example
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type destroy to confirm
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  destroy:
+    runs-on: ubuntu-latest
+    environment: terraform-operations
+    steps:
+      - uses: actions/checkout@v4
+      - name: Require destroy confirmation
+        if: inputs.confirm != 'destroy'
+        run: |
+          echo "Type destroy in the confirm input to proceed."
+          exit 1
+      # Configure backend and provider credentials here.
+      - uses: OWNER/REPOSITORY/terraform-operation@v1
+        with:
+          operation: destroy
+          working-directory: infrastructure
+          auto-approve: "true"
+          summary: "true"
+          pr-comment: "false"

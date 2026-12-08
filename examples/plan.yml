@@ -1,0 +1,18 @@
+name: Terraform plan example
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    environment: terraform-operations
+    steps:
+      - uses: actions/checkout@v4
+      # Configure backend and provider credentials here.
+      - uses: OWNER/REPOSITORY/terraform-operation@v1
+        with:
+          operation: plan
+          working-directory: infrastructure
+          summary: "true"
+          pr-comment: "false"
